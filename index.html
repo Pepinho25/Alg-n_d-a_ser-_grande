@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>José Campistó Vivar | Developer & Writer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-dark': '#061a12',
+                        'forest-light': '#0d2d21',
+                        'gold-accent': '#d4af37',
+                        'gold-hover': '#f1c40f',
+                        'bone': '#f5f5f5',
+                    },
+                    fontFamily: {
+                        'epic': ['Cinzel', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #061a12;
+            color: #f5f5f5;
+            scroll-behavior: smooth;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f1c40f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(13, 45, 33, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .nav-link:hover { color: #d4af37; transition: 0.3s; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #061a12; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-sans">
+
+    <div id="app">
+        <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center glass-card">
+            <div class="font-epic text-gold-accent text-xl font-bold tracking-widest">
+                JCV <span class="text-white">|</span> ARCHITECT
+            </div>
+            <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-wider">
+                <a href="#hero" class="nav-link">Inicio</a>
+                <a href="#sobre-mi" class="nav-link">Historia</a>
+                <a href="#skills" class="nav-link">Habilidades</a>
+                <a href="#proyectos" class="nav-link">Legado</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </div>
+            <div class="md:hidden text-gold-accent" @click="mobileMenu = !mobileMenu">
+                <i class="fas" :class="mobileMenu ? 'fa-times' : 'fa-bars'"></i>
+            </div>
+        </nav>
+
+        <transition name="fade">
+            <div v-if="mobileMenu" class="fixed inset-0 z-40 bg-forest-dark flex flex-col items-center justify-center space-y-8 font-epic text-2xl">
+                <a href="#hero" @click="mobileMenu = false">Inicio</a>
+                <a href="#sobre-mi" @click="mobileMenu = false">Historia</a>
+                <a href="#skills" @click="mobileMenu = false">Habilidades</a>
+                <a href="#proyectos" @click="mobileMenu = false">Legado</a>
+                <a href="#contacto" @click="mobileMenu = false">Contacto</a>
+            </div>
+        </transition>
+
+        <header id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
+            <div class="absolute inset-0 z-0 opacity-20">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]"></div>
+            </div>
+            
+            <div class="relative z-10 text-center" data-aos="zoom-in" data-aos-duration="1500">
+                <h2 class="font-epic text-gold-accent tracking-[0.3em] mb-4 text-sm md:text-lg">BIENVENIDO A MI TRAVESÍA</h2>
+                <h1 class="font-epic text-5xl md:text-8xl mb-6">José Campistó Vivar</h1>
+                <p class="text-lg md:text-2xl max-w-2xl mx-auto leading-relaxed italic opacity-90">
+                    "Un programador no llega tarde, ni pronto, llega exactamente cuando se lo propone." 
+                    <span class="block mt-4 font-normal text-gold-accent">Desarrollador Python • Escritor de Sagas • Medallista</span>
+                </p>
+                <div class="mt-10 flex flex-col md:flex-row justify-center gap-4">
+                    <a href="#proyectos" class="px-8 py-3 bg-gold-accent text-forest-dark font-bold rounded-sm hover:bg-gold-hover transition duration-300 font-epic">Ver Proyectos</a>
+                    <a href="#sobre-mi" class="px-8 py-3 border border-gold-accent text-gold-accent font-bold rounded-sm hover:bg-gold-accent hover:text-forest-dark transition duration-300 font-epic">Mi Historia</a>
+                </div>
+            </div>
+        </header>
+
+        <section id="sobre-mi" class="py-24 px-6 md:px-24 bg-forest-light">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="font-epic text-3xl text-gold-accent mb-6">La Disciplina del Forjador</h3>
+                    <p class="mb-4 text-lg text-gray-300 leading-relaxed">
+                        Desde los 13 años, he buscado la excelencia académica y personal. Mi camino no es solo de código, sino de <strong>disciplina</strong>. Como medallista en <strong>Karate y Voleibol</strong>, aprendí que aunque a veces es complicado levantarse, nunca es imposible.
+                    </p>
+                    <p class="mb-6 text-lg text-gray-300 leading-relaxed">
+                        Esa misma tenacidad la aplico al escribir: soy autor de una saga de 4 libros titulada <strong>"El vendaval de las petunias"</strong>. Cuando no estoy programando en Python o escribiendo mundos, me encontrarás cocinando, leyendo o explorando videojuegos. 
+                    </p>
+                    <div class="flex items-center space-x-4 text-gold-accent">
+                        <i class="fas fa-car text-2xl"></i>
+                        <span class="text-sm uppercase tracking-widest">En ruta: Obteniendo licencia de conducir</span>
+                    </div>
+                </div>
+                <div class="relative" data-aos="fade-left">
+                    <div class="w-full h-80 rounded-lg overflow-hidden glass-card p-2">
+                        <div class="w-full h-full bg-[#061a12] flex items-center justify-center p-8 border border-gold-accent/30">
+                            <i class="fas fa-scroll text-8xl text-gold-accent/20 absolute"></i>
+                            <p class="text-center italic text-gold-accent">"La perseverancia es la raíz de toda maestría, ya sea en el tatami, en la cancha o frente a la terminal."</p>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-12 h-12 border-t-2 border-r-2 border-gold-accent"></div>
+                    <div class="absolute -bottom-4 -left-4 w-12 h-12 border-b-2 border-l-2 border-gold-accent"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-24 px-6 md:px-24">
+            <h3 class="font-epic text-center text-4xl mb-16 text-gold-accent" data-aos="fade-up">Arsenal Tecnológico</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                
+                <div v-for="skill in skills" :key="skill.name" 
+                     class="glass-card p-8 text-center hover:scale-105 transition-transform duration-300"
+                     data-aos="flip-left">
+                    <i :class="skill.icon" class="text-4xl text-gold-accent mb-4"></i>
+                    <h4 class="font-epic text-xl mb-2">{{ skill.name }}</h4>
+                    <p class="text-xs text-gray-400 uppercase tracking-tighter">{{ skill.level }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="proyectos" class="py-24 px-6 md:px-24 bg-forest-light">
+            <h3 class="font-epic text-center text-4xl mb-16 text-gold-accent" data-aos="fade-up">Grandes Obras & Logros</h3>
+            
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="glass-card overflow-hidden group" data-aos="fade-up">
+                    <div class="h-48 bg-gradient-to-r from-yellow-900 to-forest-dark flex items-center justify-center">
+                        <i class="fas fa-book-open text-6xl text-gold-accent group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-gold-accent text-xs font-bold uppercase tracking-widest">Proyecto Creativo</span>
+                        <h4 class="font-epic text-2xl my-2">El Vendaval de las Petunias</h4>
+                        <p class="text-gray-400 mb-4 italic">Una saga épica de 4 partes que explora la narrativa desde una perspectiva profunda y arquitectónica.</p>
+                        <div class="flex space-x-2">
+                            <span class="px-3 py-1 bg-forest-dark border border-gold-accent/30 text-[10px] rounded-full">VOL I</span>
+                            <span class="px-3 py-1 bg-forest-dark border border-gold-accent/30 text-[10px] rounded-full">VOL II</span>
+                            <span class="px-3 py-1 bg-forest-dark border border-gold-accent/30 text-[10px] rounded-full">VOL III</span>
+                            <span class="px-3 py-1 bg-forest-dark border border-gold-accent/30 text-[10px] rounded-full">VOL IV</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 bg-gradient-to-r from-blue-900 to-forest-dark flex items-center justify-center">
+                        <i class="fas fa-medal text-6xl text-gold-accent group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="p-8">
+                        <span class="text-gold-accent text-xs font-bold uppercase tracking-widest">Disciplina Deportiva</span>
+                        <h4 class="font-epic text-2xl my-2">Medallista en Karate & Voleibol</h4>
+                        <p class="text-gray-400 mb-4">Representando la fuerza individual del Kata y la sinergia colectiva del equipo. La medalla es solo el reflejo del esfuerzo diario.</p>
+                        <div class="flex items-center text-sm text-gold-accent font-bold">
+                            <i class="fas fa-quote-left mr-2"></i> Nunca es imposible levantarse.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-24 px-6 md:px-24">
+            <div class="max-w-4xl mx-auto glass-card p-12">
+                <h3 class="font-epic text-center text-4xl mb-8 text-gold-accent">Enviar un Mensaje</h3>
+                <form @submit.prevent="submitForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="flex flex-col">
+                            <label class="text-xs uppercase tracking-widest text-gold-accent mb-2">Nombre</label>
+                            <input type="text" class="bg-forest-light border border-gold-accent/20 p-3 rounded-sm focus:outline-none focus:border-gold-accent transition">
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="text-xs uppercase tracking-widest text-gold-accent mb-2">Email</label>
+                            <input type="email" class="bg-forest-light border border-gold-accent/20 p-3 rounded-sm focus:outline-none focus:border-gold-accent transition">
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <label class="text-xs uppercase tracking-widest text-gold-accent mb-2">Tu Mensaje</label>
+                        <textarea rows="4" class="bg-forest-light border border-gold-accent/20 p-3 rounded-sm focus:outline-none focus:border-gold-accent transition"></textarea>
+                    </div>
+                    <button class="w-full py-4 bg-gold-accent text-forest-dark font-bold font-epic uppercase tracking-[0.2em] hover:bg-gold-hover transition">Mandar Cuervo</button>
+                </form>
+
+                <div class="mt-12 flex justify-center space-x-8 text-3xl text-gold-accent">
+                    <a href="https://github.com/Pepinho25" target="_blank" class="hover:scale-125 transition-transform"><i class="fab fa-github"></i></a>
+                    <a href="#" class="hover:scale-125 transition-transform"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:jose@example.com" class="hover:scale-125 transition-transform"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-12 text-center text-gray-500 text-sm border-t border-gold-accent/10">
+            <p class="font-epic tracking-widest">&copy; 2024 José Campistó Vivar. Forjado con Python y Vue.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        const { createApp, ref, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                const mobileMenu = ref(false);
+                const skills = ref([
+                    { name: 'Python', icon: 'fab fa-python', level: 'Intermedio / Avanzado' },
+                    { name: 'Git', icon: 'fab fa-git-alt', level: 'Control de Versiones' },
+                    { name: 'Suite Office', icon: 'fas fa-file-word', level: 'Word / PPT Expert' },
+                    { name: 'Inglés', icon: 'fas fa-language', level: 'Nivel B1 / B2' }
+                ]);
+
+                const submitForm = () => {
+                    alert("¡Mensaje enviado con éxito! (Simulado)");
+                };
+
+                onMounted(() => {
+                    // Inicializar AOS
+                    AOS.init({
+                        duration: 1000,
+                        once: true,
+                    });
+
+                    // GSAP Entrada Hero
+                    gsap.from("#hero h1", { opacity: 0, y: 50, duration: 1.5, delay: 0.5 });
+                    gsap.from("#hero p", { opacity: 0, duration: 2, delay: 1 });
+                });
+
+                return {
+                    mobileMenu,
+                    skills,
+                    submitForm
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
